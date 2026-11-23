@@ -19,7 +19,7 @@ package uk.gov.hmrc.sdecipaasstub.mappings
 import play.api.mvc.Results.{Ok, Status}
 import uk.gov.hmrc.sdecipaasstub.mappings.Identifier.*
 
-enum StubId(val `type`: Identifier):
+enum StubId(val `type`: Identifier) {
 
   case ABC12345123412 extends StubId(`type` = ThreadReference)
   case DEF12345123412 extends StubId(`type` = ThreadReference)
@@ -32,6 +32,7 @@ enum StubId(val `type`: Identifier):
   case Test extends StubId(`type` = TestOnly)
   case MissingFileTestOnly extends StubId(`type` = TestOnly)
   case MissingJsonTestOnly extends StubId(`type` = TestOnly)
+}
 
 enum Stub(val id: StubId, val description: String, val responsePath: String, val resultStatus: Status) {
 
@@ -61,6 +62,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
         "responses/createThreadSuccess.json",
         Ok
       )
+
   case UpdateThreadSuccess
       extends Stub(
         StubId.DEF12345123412,
