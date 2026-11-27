@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{HOST}}/sdec-ipaas-stub/api/v1/external/thread/:thread-reference"
+  url: "{{HOST}}/sdec-ipaas-stub/api/v1/thread/:thread-reference"
   headers:
     - name: Accept
       value: application/json
@@ -22,15 +22,24 @@ runtime:
     - expression: res.headers['content-type']
       operator: contains
       value: application/json
-    - expression: res.body.threadReference
+    - expression: res.body.id
       operator: eq
-      value: "{{THREAD_REFERENCE}}"
+      value: THR-2025-0001
     - expression: res.body.status
-      operator: isDefined
-    - expression: res.body.requestedItems
-      operator: isDefined
-    - expression: res.body.message
-      operator: isDefined
+      operator: eq
+      value: ACTIVE
+    - expression: res.body.associatedCaseReference
+      operator: eq
+      value: CASE-2025-0456
+    - expression: res.body.owningTeam.srsName
+      operator: eq
+      value: Customer Support
+    - expression: res.body.recipientDetails.email
+      operator: eq
+      value: alice.johnson@example.com
+    - expression: res.body.threadDetails.message
+      operator: eq
+      value: Please find attached the details of the discrepancy.
 
 settings:
   encodeUrl: true

@@ -5,7 +5,7 @@ Content-Type: application/json
 {
   "pid": "1001",
   "name": "John Tester",
-  "email": "j.tester@test.com",
+  "email": "j.tester@example.com",
   "enrollments": [
     {
         "team": "Child_Benefit",
@@ -30,7 +30,7 @@ Content-Type: application/json
 {
   "pid": "1001",
   "name": "John Tester",
-  "email": "j.tester@test.com",
+  "email": "j.tester@example.com",
   "srs": "SDEC_Child_Benefit_Manager"
 }
 ###

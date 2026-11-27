@@ -1,0 +1,24 @@
+info:
+  name: View Thread Details Not Found
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{HOST}}/sdec-ipaas-stub/api/v1/thread/UNKNOWN0000000"
+  headers:
+    - name: Accept
+      value: application/json
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "404"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

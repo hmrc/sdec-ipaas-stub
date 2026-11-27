@@ -29,35 +29,38 @@ class StubMappingServiceSpec extends AnyWordSpec with Matchers {
   val underTest = new StubMappingService()
 
   "mapIdentifierToResponse" should {
-
     "map a string identifier to a stub correctly" in {
-
-      val expectedRepsonse = """{
+      val expectedResponse = """{
                                |  "response": "this is a test"
                                |}""".stripMargin
 
-      underTest.mapIdentifierToResponse(StubId.Test.toString) shouldBe Ok(Json.parse(expectedRepsonse))
+      underTest.mapIdentifierToResponse(StubId.Test.toString) shouldBe Ok(Json.parse(expectedResponse))
     }
 
     "map return Notfound if the stub does not exist" in {
-
       underTest.mapIdentifierToResponse("MISSING") shouldBe NotFound(Json.toJson("message" -> "stub not found"))
     }
 
     "map return Notfound if the file associated with the stub does not exist" in {
-
       underTest.mapIdentifierToResponse(StubId.MissingFileTestOnly.toString) shouldBe NotFound(
         Json.toJson("message" -> s"file not found for stubId MissingFileTestOnly")
       )
     }
 
     "map return InternalServerError if the content of the response file is not json" in {
-
       underTest.mapIdentifierToResponse(StubId.MissingJsonTestOnly.toString) shouldBe InternalServerError(
         Json.toJson(
           Json.toJson("message" -> s"an error occurred while attempting to read stub file; stubId MissingJsonTestOnly")
         )
       )
+    }
+
+    "return 200 for the thread details stub" in {
+      underTest.mapIdentifierToResponse(StubId.HDJ2123F.toString).header.status shouldBe 200
+    }
+
+    "return 500 for the server error stub" in {
+      underTest.mapIdentifierToResponse(StubId.ERROR0000500.toString).header.status shouldBe 500
     }
   }
 

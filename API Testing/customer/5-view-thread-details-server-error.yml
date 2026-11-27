@@ -1,0 +1,27 @@
+info:
+  name: View Thread Details Server Error
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{HOST}}/sdec-ipaas-stub/api/v1/thread/ERROR0000500"
+  headers:
+    - name: Accept
+      value: application/json
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "500"
+    - expression: res.body.code
+      operator: eq
+      value: INTERNAL_SERVER_ERROR
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
