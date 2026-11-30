@@ -56,7 +56,7 @@ class StubMappingServiceSpec extends AnyWordSpec with Matchers {
     }
 
     "return 200 for the thread details stub" in {
-      underTest.mapIdentifierToResponse(StubId.HDJ2123F.toString).header.status shouldBe 200
+      underTest.mapIdentifierToResponse(StubId.ABC12345123412.toString).header.status shouldBe 200
     }
 
     "return 500 for the server error stub" in {

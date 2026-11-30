@@ -25,7 +25,8 @@ final case class Staff(
   srs:   String
 )
 
-object Staff:
+object Staff {
   given format: OFormat[Staff] = Json.format[Staff]
 
   def fromJson(json: JsValue): JsResult[Staff] = json.validate[Staff]
+}

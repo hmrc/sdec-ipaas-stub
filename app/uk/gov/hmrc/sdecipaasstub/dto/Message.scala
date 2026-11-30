@@ -20,5 +20,6 @@ import play.api.libs.json.{Json, OFormat}
 
 final case class Message(message: String)
 
-object Message:
+object Message {
   given format: OFormat[Message] = Json.format[Message]
+}

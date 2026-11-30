@@ -3,11 +3,16 @@ color: "#2E8A54"
 variables:
   - name: HOST
     value: http://localhost:4999
+    description: ""
   - name: THREAD_REFERENCE
     value: ""
+    description: ""
   - name: FILE_ID
     value: ""
+    description: ""
   - name: STAFF_PID
     value: "1001"
+    description: ""
   - name: TEAM
     value: Child_Benefit
+    description: ""

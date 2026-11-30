@@ -19,14 +19,13 @@ package uk.gov.hmrc.sdecipaasstub.controllers.customer
 import org.apache.pekko.actor.ActorSystem
 import org.apache.pekko.stream.{Materializer, SystemMaterializer}
 import org.scalatestplus.play.PlaySpec
-import pdi.jwt.*
 import play.api.libs.json.Json
 import play.api.mvc.Result
 import play.api.mvc.Results.{InternalServerError, NotFound, Ok}
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.sdecipaasstub.dto.*
-import uk.gov.hmrc.sdecipaasstub.infrastructure.{AuthenticatedIOActionBuilder, IOActionBuilder, JwtUser}
+import uk.gov.hmrc.sdecipaasstub.infrastructure.{AuthenticatedIOActionBuilder, IOActionBuilder}
 import uk.gov.hmrc.sdecipaasstub.service.StubMappingServiceAlgebra
 
 import java.time.{LocalDate, LocalDateTime}
@@ -47,32 +46,6 @@ class ThreadControllerSpec extends PlaySpec {
   private lazy val runtime    = cats.effect.unsafe.IORuntime.global
   private lazy val authAction = new AuthenticatedIOActionBuilder(cc, runtime, ec)
   private lazy val ioAction   = new IOActionBuilder(cc, runtime, ec)
-
-  private val validJwtUser =
-    JwtUser(
-      internalId = Some("12345"),
-      firstName = Some("John"),
-      lastName = Some("Smith"),
-      email = Some("john.smith@example.com"),
-      phoneNumber = None,
-      nino = "WM111111D",
-      confidenceLevel = 250
-    )
-
-  private val validToken =
-    JwtJson.encode(
-      Json.obj(
-        "internalId"      -> validJwtUser.internalId,
-        "firstName"       -> validJwtUser.firstName,
-        "lastName"        -> validJwtUser.lastName,
-        "email"           -> validJwtUser.email,
-        "phoneNumber"     -> None,
-        "nino"            -> validJwtUser.nino,
-        "confidenceLevel" -> validJwtUser.confidenceLevel
-      ),
-      "secretKey",
-      JwtAlgorithm.HS256
-    )
 
   private val threadReference =
     ThreadReference(
@@ -107,15 +80,15 @@ class ThreadControllerSpec extends PlaySpec {
       )
     )
 
-  val stubMappingServiceSuccess: StubMappingServiceAlgebra = new StubMappingServiceAlgebra {
+  private val stubMappingServiceSuccess: StubMappingServiceAlgebra = new StubMappingServiceAlgebra {
     def mapIdentifierToResponse(id: String): Result = Ok(Json.toJson(threadReference))
   }
 
-  val stubMappingServiceBadRequest: StubMappingServiceAlgebra = new StubMappingServiceAlgebra {
+  private val stubMappingServiceNotFound: StubMappingServiceAlgebra = new StubMappingServiceAlgebra {
     def mapIdentifierToResponse(id: String): Result = NotFound("User details do not match recipient")
   }
 
-  val stubMappingServiceServerError: StubMappingServiceAlgebra = new StubMappingServiceAlgebra {
+  private val stubMappingServiceServerError: StubMappingServiceAlgebra = new StubMappingServiceAlgebra {
     def mapIdentifierToResponse(id: String): Result = InternalServerError("boom")
   }
 
@@ -124,68 +97,43 @@ class ThreadControllerSpec extends PlaySpec {
   ): ThreadController =
     new ThreadController(cc, authAction, ioAction, stubMappingService)
 
-  "ThreadController" should {
-    "return OK when thread lookup succeeds" in {
+  "ThreadController getThread" should {
+
+    "return OK without a bearer token when the thread exists" in {
       val controller = controllerWith(stubMappingServiceSuccess)
 
-      val request = FakeRequest(PUT, "/api/v1/customer/thread/THREAD1000AA")
-        .withHeaders("Authorization" -> s"Bearer $validToken")
-
-      val result = call(controller.getThread("THREAD1000AA"), request)
+      val result = call(
+        controller.getThread("THREAD1000AA"),
+        FakeRequest(GET, "/api/v1/thread/THREAD1000AA")
+      )
 
       status(result) mustBe OK
 
       contentAsJson(result) mustBe Json.toJson(threadReference)
     }
 
-    "return NotFound when stubId does not exist" in {
-      val controller = controllerWith(stubMappingServiceBadRequest)
+    "return NotFound when the thread does not exist" in {
+      val controller = controllerWith(stubMappingServiceNotFound)
 
-      val request = FakeRequest(PUT, "/api/v1/customer/thread/THREAD1000AA")
-        .withHeaders("Authorization" -> s"Bearer $validToken")
-
-      val result = call(controller.getThread("THREAD1000AA"), request)
+      val result = call(
+        controller.getThread("MISSING"),
+        FakeRequest(GET, "/api/v1/thread/MISSING")
+      )
 
       status(result) mustBe NOT_FOUND
 
       contentAsString(result) mustBe "User details do not match recipient"
     }
 
-    "return Unauthorized when bearer token is missing" in {
-      val controller = controllerWith(stubMappingServiceSuccess)
-
-      val request = FakeRequest(PUT, "/api/v1/customer/thread/THREAD1000AA")
-
-      val result = call(controller.getThread("THREAD1000AA"), request)
-
-      status(result) mustBe UNAUTHORIZED
-    }
-
-    "getThread return OK without a bearer token when the thread exists" in {
-      val controller = controllerWith(stubMappingServiceSuccess)
-
-      val result = call(controller.getThread("HDJ2123F"), FakeRequest(GET, "/api/v1/thread/HDJ2123F"))
-
-      status(result) mustBe OK
-
-      contentAsJson(result) mustBe Json.toJson(threadReference)
-    }
-
-    "getThread return NotFound when the thread does not exist" in {
-      val controller = controllerWith(stubMappingServiceBadRequest)
-
-      val result = call(controller.getThread("MISSING"), FakeRequest(GET, "/api/v1/thread/MISSING"))
-
-      status(result) mustBe NOT_FOUND
-    }
-
-    "getThread return InternalServerError when the stub is an error stub" in {
+    "return InternalServerError when the stub is an error stub" in {
       val controller = controllerWith(stubMappingServiceServerError)
 
-      val result = call(controller.getThread("ERROR0000500"), FakeRequest(GET, "/api/v1/thread/ERROR0000500"))
+      val result = call(
+        controller.getThread("ERROR0000500"),
+        FakeRequest(GET, "/api/v1/thread/ERROR0000500")
+      )
 
       status(result) mustBe INTERNAL_SERVER_ERROR
     }
   }
-
 }

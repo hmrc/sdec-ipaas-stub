@@ -36,7 +36,9 @@ final case class Thread(
   teamId:               Long
 )
 
-object Thread:
+object Thread {
   given format: OFormat[Thread] = Json.format[Thread]
 
   def fromJson(json: JsValue): JsResult[Thread] = json.validate[Thread]
+
+}

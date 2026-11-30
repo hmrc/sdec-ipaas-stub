@@ -24,7 +24,7 @@ runtime:
       value: application/json
     - expression: res.body.id
       operator: eq
-      value: THR-2025-0001
+      value: "{{THREAD_REFERENCE}}"
     - expression: res.body.status
       operator: eq
       value: ACTIVE

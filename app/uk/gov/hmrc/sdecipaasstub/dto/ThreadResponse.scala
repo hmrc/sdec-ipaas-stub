@@ -20,5 +20,6 @@ import play.api.libs.json.*
 
 case class ThreadResponse(threadReference: String)
 
-object ThreadResponse:
+object ThreadResponse {
   given format: OFormat[ThreadResponse] = Json.format[ThreadResponse]
+}
