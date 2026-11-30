@@ -41,6 +41,12 @@ class AuthenticatedIOActionBuilder @Inject() (
       block(request).unsafeToFuture()(runtime)
     }
 
+  def asyncWithoutBodyIO(
+    block: Request[Unit] => IO[Result]
+  ): Action[Unit] =
+    Action.async(cc.parsers.empty) { request =>
+      block(request).unsafeToFuture()(runtime)
+    }
   def asyncIO(
     block: AuthenticatedRequest[AnyContent] => IO[Result]
   ): Action[AnyContent] =

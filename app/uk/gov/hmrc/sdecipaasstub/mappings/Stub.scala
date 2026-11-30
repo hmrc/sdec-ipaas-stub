@@ -21,9 +21,9 @@ import uk.gov.hmrc.sdecipaasstub.mappings.Identifier.*
 
 enum StubId(val `type`: Identifier):
 
-  case HDJ2123F extends StubId(`type` = ThreadReference)
-  case HDJ2123G extends StubId(`type` = ThreadReference)
-  case HDJ2123H extends StubId(`type` = ThreadReference)
+  case ABC12345123412 extends StubId(`type` = ThreadReference)
+  case DEF12345123412 extends StubId(`type` = ThreadReference)
+  case GHI12345123412 extends StubId(`type` = ThreadReference)
   case WM111111D extends StubId(`type` = Nino)
   case ABC123 extends StubId(`type` = Pid)
   case DEF456 extends StubId(`type` = Pid)
@@ -63,13 +63,13 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
       )
   case UpdateThreadSuccess
       extends Stub(
-        StubId.HDJ2123G,
+        StubId.DEF12345123412,
         "Stub that returns a thread update success response",
         "responses/updateThreadSuccess.json",
         Ok
       )
   case GetThreadSuccess
-      extends Stub(StubId.HDJ2123F, "Stub that returns thread details", "responses/getThreadSuccess.json", Ok)
+      extends Stub(StubId.ABC12345123412, "Stub that returns thread details", "responses/getThreadSuccess.json", Ok)
   case GetThreadSummarySuccess
       extends Stub(StubId.ABC123, "Stub that returns thread summary", "responses/getThreadSummarySuccess.json", Ok)
   case StaffUpdateSuccess
@@ -78,7 +78,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
       extends Stub(StubId.GHI789, "Stub that returns staff insert success", "responses/staffInsertSuccess.json", Ok)
   case FileSaveSuccess
       extends Stub(
-        StubId.HDJ2123H,
+        StubId.GHI12345123412,
         "Stub that returns file insert success response",
         "responses/saveFileSuccess.json",
         Ok

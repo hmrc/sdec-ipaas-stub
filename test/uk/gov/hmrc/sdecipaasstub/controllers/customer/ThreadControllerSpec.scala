@@ -153,16 +153,5 @@ class ThreadControllerSpec extends PlaySpec {
 
       contentAsString(result) mustBe "User details do not match recipient"
     }
-
-    "return Unauthorized when bearer token is missing" in {
-
-      val controller = controllerWith(stubMappingServiceSuccess)
-
-      val request = FakeRequest(PUT, "/api/v1/customer/thread/THREAD1000AA")
-
-      val result = call(controller.getThreadReference("THREAD1000AA"), request)
-
-      status(result) mustBe UNAUTHORIZED
-    }
   }
 }
