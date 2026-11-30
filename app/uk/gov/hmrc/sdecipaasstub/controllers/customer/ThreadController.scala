@@ -42,11 +42,11 @@ class ThreadController @Inject() (
       }
     }
 
-  def getThreadReference(threadId: String): Action[AnyContent] =
-    authAction.asyncIO { _ =>
+  def getThreadReference(threadRef: String): Action[Unit] =
+    authAction.asyncWithoutBodyIO { _ =>
       for {
-        _ <- logger.info(s"Getting thread information for $threadId")
-        response = stubMapper.mapIdentifierToResponse(threadId)
+        _ <- logger.info(s"Getting thread information for $threadRef")
+        response = stubMapper.mapIdentifierToResponse(threadRef)
       } yield response
     }
 }
