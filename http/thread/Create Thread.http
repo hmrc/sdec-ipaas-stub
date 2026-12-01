@@ -16,7 +16,7 @@ Content-Type:  application/json
 {
   "firstName": "John",
   "surname": "Smith",
-  "email": "js@test.com",
+  "email": "js@example.com",
   "mobile": null,
   "nino": "WM112233C",
   "caseReference": "CASE1",

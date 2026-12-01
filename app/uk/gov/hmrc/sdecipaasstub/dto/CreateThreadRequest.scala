@@ -20,7 +20,8 @@ import play.api.libs.json.*
 
 final case class CreateThreadRequest(pid: String, team: String)
 
-object CreateThreadRequest:
+object CreateThreadRequest {
   given format: OFormat[CreateThreadRequest] = Json.format[CreateThreadRequest]
 
   def fromJson(json: JsValue): JsResult[CreateThreadRequest] = json.validate[CreateThreadRequest]
+}

@@ -23,12 +23,12 @@ import java.time.LocalDate
 case class RequestedBy(day: Int, month: Int, year: Int) {
   def asLocalDate: LocalDate = LocalDate.of(year, month, day)
 }
+
 object RequestedBy {
   given format: OFormat[RequestedBy] = Json.format[RequestedBy]
-
 }
 
-case class ThreadUpdate(
+final case class ThreadUpdate(
   firstName:      Option[String],
   surname:        Option[String],
   email:          Option[String],
@@ -40,7 +40,8 @@ case class ThreadUpdate(
   requestedBy:    RequestedBy
 )
 
-object ThreadUpdate:
+object ThreadUpdate {
   given format: OFormat[ThreadUpdate] = Json.format[ThreadUpdate]
 
   def fromJson(json: JsValue): JsResult[ThreadUpdate] = json.validate[ThreadUpdate]
+}

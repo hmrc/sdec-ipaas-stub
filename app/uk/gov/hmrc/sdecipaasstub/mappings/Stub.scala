@@ -16,14 +16,15 @@
 
 package uk.gov.hmrc.sdecipaasstub.mappings
 
-import play.api.mvc.Results.{Ok, Status}
+import play.api.mvc.Results.{InternalServerError, Ok, Status}
 import uk.gov.hmrc.sdecipaasstub.mappings.Identifier.*
 
-enum StubId(val `type`: Identifier):
+enum StubId(val `type`: Identifier) {
 
   case ABC12345123412 extends StubId(`type` = ThreadReference)
   case DEF12345123412 extends StubId(`type` = ThreadReference)
   case GHI12345123412 extends StubId(`type` = ThreadReference)
+  case ERROR0000500 extends StubId(`type` = ThreadReference)
   case WM111111D extends StubId(`type` = Nino)
   case ABC123 extends StubId(`type` = Pid)
   case DEF456 extends StubId(`type` = Pid)
@@ -32,6 +33,7 @@ enum StubId(val `type`: Identifier):
   case Test extends StubId(`type` = TestOnly)
   case MissingFileTestOnly extends StubId(`type` = TestOnly)
   case MissingJsonTestOnly extends StubId(`type` = TestOnly)
+}
 
 enum Stub(val id: StubId, val description: String, val responsePath: String, val resultStatus: Status) {
 
@@ -61,6 +63,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
         "responses/createThreadSuccess.json",
         Ok
       )
+
   case UpdateThreadSuccess
       extends Stub(
         StubId.DEF12345123412,
@@ -70,6 +73,13 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
       )
   case GetThreadSuccess
       extends Stub(StubId.ABC12345123412, "Stub that returns thread details", "responses/getThreadSuccess.json", Ok)
+  case GetThreadServerError
+      extends Stub(
+        StubId.ERROR0000500,
+        "Stub that returns an internal server error",
+        "responses/internalServerError.json",
+        InternalServerError
+      )
   case GetThreadSummarySuccess
       extends Stub(StubId.ABC123, "Stub that returns thread summary", "responses/getThreadSummarySuccess.json", Ok)
   case StaffUpdateSuccess

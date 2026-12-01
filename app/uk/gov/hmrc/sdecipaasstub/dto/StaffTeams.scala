@@ -20,9 +20,11 @@ import play.api.libs.json.{Json, OFormat}
 
 final case class StaffTeams(staffId: Long, teamIds: Seq[Long])
 
-object StaffTeams:
+object StaffTeams {
 
   given format: OFormat[StaffTeams] = Json.format[StaffTeams]
 
   def fromList(staffTeams: List[StaffTeam]): StaffTeams =
     StaffTeams(staffId = staffTeams.head.staffId, teamIds = staffTeams.map(_.teamId))
+
+}

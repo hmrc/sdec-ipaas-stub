@@ -23,16 +23,25 @@ import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 import uk.gov.hmrc.sdecipaasstub.dto.{ErrorMessage, ThreadUpdate}
 import uk.gov.hmrc.sdecipaasstub.implicits.RequestSyntax.JsonRequestOps
-import uk.gov.hmrc.sdecipaasstub.infrastructure.{ApplicationLogger, AuthenticatedIOActionBuilder}
+import uk.gov.hmrc.sdecipaasstub.infrastructure.{ApplicationLogger, AuthenticatedIOActionBuilder, IOActionBuilder}
 import uk.gov.hmrc.sdecipaasstub.service.StubMappingServiceAlgebra
 
 @Singleton
 class ThreadController @Inject() (
   cc:         ControllerComponents,
   authAction: AuthenticatedIOActionBuilder,
+  ioAction:   IOActionBuilder,
   stubMapper: StubMappingServiceAlgebra
 ) extends BackendController(cc)
     with ApplicationLogger[IO] {
+
+  def getThread(threadRef: String): Action[AnyContent] =
+    ioAction.asyncIO { _ =>
+      for {
+        _ <- logger.info(s"Getting thread details for $threadRef")
+        response = stubMapper.mapIdentifierToResponse(threadRef)
+      } yield response
+    }
 
   def updateThread(threadRef: String): Action[JsValue] =
     authAction.asyncIOJsValue { request =>
@@ -42,11 +51,4 @@ class ThreadController @Inject() (
       }
     }
 
-  def getThreadReference(threadRef: String): Action[Unit] =
-    authAction.asyncWithoutBodyIO { _ =>
-      for {
-        _ <- logger.info(s"Getting thread information for $threadRef")
-        response = stubMapper.mapIdentifierToResponse(threadRef)
-      } yield response
-    }
 }

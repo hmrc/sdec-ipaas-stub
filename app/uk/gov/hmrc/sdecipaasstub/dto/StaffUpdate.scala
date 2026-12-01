@@ -25,7 +25,8 @@ final case class StaffUpdate(
   enrollments: List[TeamRole]
 )
 
-object StaffUpdate:
+object StaffUpdate {
   given format: OFormat[StaffUpdate] = Json.format[StaffUpdate]
 
   def fromJson(json: JsValue): JsResult[StaffUpdate] = json.validate[StaffUpdate]
+}

@@ -25,7 +25,7 @@ Content-Type: application/json
 {
 "pid": "1010",
 "name": "John Tester",
-"email": "j.t@test.com",
+"email": "j.t@example.com",
 "srs": "SDEC_VAT_User"
 }
 ```

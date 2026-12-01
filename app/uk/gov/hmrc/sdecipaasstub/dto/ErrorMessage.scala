@@ -20,5 +20,6 @@ import play.api.libs.json.{Json, OFormat}
 
 final case class ErrorMessage(error: Seq[String])
 
-object ErrorMessage:
+object ErrorMessage {
   given format: OFormat[ErrorMessage] = Json.format[ErrorMessage]
+}
