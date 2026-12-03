@@ -19,12 +19,12 @@ package uk.gov.hmrc.sdecipaasstub.dto
 import play.api.libs.json.{JsResult, JsValue, Json, OFormat}
 
 final case class StaffUpdate(
-                              pid: String,
-                              fullName: String,
-                              emailAddress: String,
-                              defaultRole: Role,
-                              allRoles: List[Role]
-                            )
+  pid:          String,
+  fullName:     String,
+  emailAddress: String,
+  defaultRole:  Role,
+  allRoles:     List[Role]
+)
 
 object StaffUpdate {
   given format: OFormat[StaffUpdate] = Json.format[StaffUpdate]
