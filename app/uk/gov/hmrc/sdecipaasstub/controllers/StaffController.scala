@@ -51,5 +51,4 @@ class StaffController @Inject() (
         case Left(errorMessage) => IO.pure(BadRequest(Json.toJson(errorMessage)))
       }
     }
-
 }
