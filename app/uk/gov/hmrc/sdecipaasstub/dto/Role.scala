@@ -35,10 +35,9 @@ package uk.gov.hmrc.sdecipaasstub.dto
 import play.api.libs.json.*
 
 enum Role {
-  case Manager
-  case Supervisor
-  case User
-  case CaseWorker
+  case SDEC_VCSO_FileExchange_User
+  case SDEC_ChildBenefits_FileExchange_User
+  case SDEC_FileExchange_Audit
   case Undefined
 }
 
