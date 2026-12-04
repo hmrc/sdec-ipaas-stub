@@ -62,6 +62,14 @@ class StubMappingServiceSpec extends AnyWordSpec with Matchers {
     "return 500 for the server error stub" in {
       underTest.mapIdentifierToResponse(StubId.ERROR0000500.toString).header.status shouldBe 500
     }
+
+    "return 200 for the thread summary stub" in {
+      underTest.mapIdentifierToResponse(StubId.THREADSTUB0001.toString).header.status shouldBe 200
+    }
+
+    "return 200 for the empty thread summary stub" in {
+      underTest.mapIdentifierToResponse(StubId.THREADSTUB0002.toString).header.status shouldBe 200
+    }
   }
 
 }
