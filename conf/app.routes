@@ -6,7 +6,7 @@ PUT         /api/v1/staff                             uk.gov.hmrc.sdecipaasstub.
 GET         /api/v1/thread/pid/:pid/team/:team        uk.gov.hmrc.sdecipaasstub.controllers.staff.ThreadController.getThreadsForWorkspace(pid: String, team: String)
 
 POST        /api/v1/thread                            uk.gov.hmrc.sdecipaasstub.controllers.staff.ThreadController.insert()
-POST        /api/v1/thread/:threadRef/file            uk.gov.hmrc.sdecipaasstub.controllers.FileController.saveFile(threadRef: String)
+POST        /api/v1/thread/:threadRef/file-meta-data  uk.gov.hmrc.sdecipaasstub.controllers.FileController.saveFile(threadRef: String)
 GET         /api/v1/thread/:threadRef                 uk.gov.hmrc.sdecipaasstub.controllers.customer.ThreadController.getThread(threadRef: String)
 PUT         /api/v1/thread/:threadRef                 uk.gov.hmrc.sdecipaasstub.controllers.customer.ThreadController.updateThread(threadRef: String)
 

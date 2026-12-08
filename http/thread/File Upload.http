@@ -1,6 +1,7 @@
-### Saves a file uploaded for a thread. Returns { "fileId": 12345 }
-POST http://localhost:4999/sdec-ipaas-stub/api/v1/thread/THREAD1000AA/file
+### Saves a file meta-data for a thread. Returns { "fileId": 12345 }
+POST http://localhost:4999/sdec-ipaas-stub/api/v1/thread/GHI12345123412/file-meta-data
 Content-Type: application/json
+Authorization: Bearer {{$auth.token("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imtsb3VkYmVhbi1hdXRoLWtleS0xIn0.eyJpc3MiOiJodHRwczovL2V4YW1wbGUuY29tIiwiYXVkIjoiYXBpLmV4YW1wbGUuY29tIiwic3ViIjoidXNlcl8xMjM0NSIsImlhdCI6MTc5NjczNDQ1NiwiZXhwIjoxNzk2NzM4MDU2LCJuYmYiOjE3OTY3MzQ0NTYsImp0aSI6ImtiX214ZXBhejBxX2NkZ3o3OTdraiIsInNjb3BlcyI6WyJyZWFkIiwid3JpdGUiXX0.SsKDw5cyw480w77DpMONXsKCwoLDpMOHQMKkTcKmw6jCnEfDnmHDqsOYwrTCtRs8ZXbDvw")}}
 
 {
   "filename": "file.txt",
