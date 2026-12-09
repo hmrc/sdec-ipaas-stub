@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.sdecipaasstub.mappings
 
-import play.api.mvc.Results.{InternalServerError, Ok, Status}
+import play.api.mvc.Results.{Created, InternalServerError, Ok, Status}
 import uk.gov.hmrc.sdecipaasstub.mappings.Identifier.*
 
 enum StubId(val `type`: Identifier) {
@@ -91,7 +91,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
         StubId.GHI12345123412,
         "Stub that returns file insert success response",
         "responses/saveFileSuccess.json",
-        Ok
+        Created
       )
 
 }
