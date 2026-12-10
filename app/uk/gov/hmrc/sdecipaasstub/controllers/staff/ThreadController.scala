@@ -41,7 +41,9 @@ class ThreadController @Inject() (
       if validFormat.matches(pid) && validFormat.matches(team) then {
         IO.pure(stubMapper.mapIdentifierToResponse(pid))
       } else {
-        IO.pure(BadRequest(Json.toJson(ErrorMessage(Seq("pid and team must be alphanumeric, '_' or '-' and not blank")))))
+        IO.pure(
+          BadRequest(Json.toJson(ErrorMessage(Seq("pid and team must be alphanumeric, '_' or '-' and not blank"))))
+        )
       }
     }
 
