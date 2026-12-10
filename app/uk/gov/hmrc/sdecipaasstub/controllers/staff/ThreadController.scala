@@ -21,7 +21,7 @@ import jakarta.inject.{Inject, Singleton}
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
-import uk.gov.hmrc.sdecipaasstub.dto.CreateThreadRequest
+import uk.gov.hmrc.sdecipaasstub.dto.{CreateThreadRequest, ErrorMessage}
 import uk.gov.hmrc.sdecipaasstub.implicits.RequestSyntax.JsonRequestOps
 import uk.gov.hmrc.sdecipaasstub.infrastructure.{ApplicationLogger, IOActionBuilder}
 import uk.gov.hmrc.sdecipaasstub.service.StubMappingServiceAlgebra
@@ -34,9 +34,15 @@ class ThreadController @Inject() (
 ) extends BackendController(cc)
     with ApplicationLogger[IO] {
 
+  private val validFormat = "^[A-Za-z0-9_-]+$".r
+
   def getThreadsForWorkspace(pid: String, team: String): Action[AnyContent] =
     action.asyncIO { _ =>
-      IO.pure(stubMapper.mapIdentifierToResponse(pid))
+      if validFormat.matches(pid) && validFormat.matches(team) then {
+        IO.pure(stubMapper.mapIdentifierToResponse(pid))
+      } else {
+        IO.pure(BadRequest(Json.toJson(ErrorMessage(Seq("pid and team must be alphanumeric, '_' or '-' and not blank")))))
+      }
     }
 
   def insert(): Action[JsValue] =

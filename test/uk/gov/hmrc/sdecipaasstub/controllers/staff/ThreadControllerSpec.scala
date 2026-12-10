@@ -82,6 +82,32 @@ class ThreadControllerSpec extends PlaySpec {
       status(result) mustBe BAD_REQUEST
     }
 
+    "return Bad Request when team is not a valid value" in {
+      val stubMappingService = new StubMappingServiceAlgebra {
+        override def mapIdentifierToResponse(id: String): Result = Ok(Json.toJson(threadResponse))
+      }
+      val controller = new ThreadController(cc, actionBuilder, stubMappingService)
+
+      List("", " ", ":team", "{{TEAM}}", "a/b").foreach { badTeam =>
+        val request = FakeRequest(GET, "/sdec-ipaas-stub/api/v1/thread/pid/THREADSTUB0001/team/x")
+        val result  = call(controller.getThreadsForWorkspace("THREADSTUB0001", badTeam), request)
+
+        status(result) mustBe BAD_REQUEST
+      }
+    }
+
+    "return the workspace threads when pid and team are valid" in {
+      val stubMappingService = new StubMappingServiceAlgebra {
+        override def mapIdentifierToResponse(id: String): Result = Ok(Json.toJson(threadResponse))
+      }
+      val controller = new ThreadController(cc, actionBuilder, stubMappingService)
+
+      val request = FakeRequest(GET, "/sdec-ipaas-stub/api/v1/thread/pid/THREADSTUB0001/team/Child_Benefit")
+      val result  = call(controller.getThreadsForWorkspace("THREADSTUB0001", "Child_Benefit"), request)
+
+      status(result) mustBe OK
+    }
+
     "handle POST successfully" in {
 
       val stubMappingService = new StubMappingServiceAlgebra {
