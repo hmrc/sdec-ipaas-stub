@@ -1,10 +1,20 @@
-{
-  "reference": "REF-2024-001",
-  "caseReference": "CASE-12345",
-  "contactName": "Jane Smith",
-  "status": "Active",
-  "lastReplyDate": "2024-03-15",
-  "deadline": "2024-03-30",
-  "contactStatus": "Overdue reply"
-}
-
+[
+  {
+    "reference": "ABCD12345678",
+    "caseReference": "CASE-12345",
+    "contactName": "Jane Smith",
+    "status": "Active",
+    "lastReplyDate": "2026-03-15",
+    "deadline": "2026-03-30",
+    "contactStatus": "Overdue reply"
+  },
+  {
+    "reference": "KL897865432211",
+    "caseReference": "CASE-67890",
+    "contactName": "John Doe",
+    "status": "Active",
+    "lastReplyDate": "2026-03-13",
+    "deadline": "2026-04-30",
+    "contactStatus": "Overdue reply"
+  }
+]
