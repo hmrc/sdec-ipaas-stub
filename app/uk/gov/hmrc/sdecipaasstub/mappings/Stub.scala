@@ -30,6 +30,7 @@ enum StubId(val `type`: Identifier) {
   case DEF456 extends StubId(`type` = Pid)
   case GHI789 extends StubId(`type` = Pid)
   case JKL012 extends StubId(`type` = Pid)
+  case MLL012 extends StubId(`type` = Pid)
   case Test extends StubId(`type` = TestOnly)
   case MissingFileTestOnly extends StubId(`type` = TestOnly)
   case MissingJsonTestOnly extends StubId(`type` = TestOnly)
@@ -64,6 +65,14 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
         "responses/createThreadSuccess.json",
         Ok
       )
+
+  case CreateThreadFailure
+    extends Stub(
+      StubId.MLL012,
+      "Stub that returns a failure for creating a thread",
+      "responses/internalServerError.json",
+      InternalServerError
+    )
 
   case UpdateThreadSuccess
       extends Stub(
