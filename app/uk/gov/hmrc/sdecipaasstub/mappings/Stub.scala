@@ -34,6 +34,7 @@ enum StubId(val `type`: Identifier) {
   case MissingFileTestOnly extends StubId(`type` = TestOnly)
   case MissingJsonTestOnly extends StubId(`type` = TestOnly)
   case THREADSTUB0002 extends StubId(`type` = Pid)
+  case KEF456 extends StubId(`type` = Pid)
 }
 
 enum Stub(val id: StubId, val description: String, val responsePath: String, val resultStatus: Status) {
@@ -85,7 +86,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
       extends Stub(
         StubId.THREADSTUB0001,
         "Stub that returns thread summary",
-        "responses/getThreadSummarySuccess.json",
+        "responses/createThreadSummarySuccess.json",
         Ok
       )
   case StaffUpdateSuccess
@@ -106,5 +107,19 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
         "responses/getThreadSummaryEmpty.json",
         Ok
       )
+  case CreateThreadRequestSuccess
+    extends Stub(
+      StubId.KEF456,
+      "Stub that returns a success for creating a thread",
+      "responses/createThreadSummarySuccess.json",
+      Ok
+    )
+  case CreateThreadRequest5xx
+    extends Stub(
+      StubId.KEF456,
+      "Stub that returns a 500 for creating a thread",
+      "responses/internalServerError.json",
+      InternalServerError
+    )
 
 }
