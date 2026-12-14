@@ -47,24 +47,24 @@ enum StubId(val `type`: Identifier) {
   case THREADSTUB0002 extends StubId(`type` = Pid)
 }
 
-enum Stub(val id: StubId, val description: String, val responsePath: String, val resultStatus: Status) {
+enum Stub(val id: StubId, val description: String, val responsePath: Option[String], val resultStatus: Status) {
 
   case MissingJsonTestOnlyStub
     extends Stub(
       StubId.MissingJsonTestOnly,
       "Stub to be used in StubMappingServiceSpec only",
-      "responses/testOnlyInvalidContent.json",
+      Some("responses/testOnlyInvalidContent.json"),
       Ok
     )
 
   case TestOnlyStub
-    extends Stub(StubId.Test, "Stub to be used in StubMappingServiceSpec only", "responses/testOnly.json", Ok)
+    extends Stub(StubId.Test, "Stub to be used in StubMappingServiceSpec only", Some("responses/testOnly.json"), Ok)
 
   case MissingFileTestOnlyStub
     extends Stub(
       StubId.MissingFileTestOnly,
       "Stub to be used in StubMappingServiceSpec only",
-      "responses/missing.json",
+      Some("responses/missing.json"),
       Ok
     )
 
@@ -72,7 +72,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
     extends Stub(
       StubId.STR012,
       "Stub that returns a thread creation success response",
-      "responses/createThreadSuccess1.json",
+      Some("responses/createThreadSuccess1.json"),
       Ok
     )
 
@@ -80,7 +80,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
     extends Stub(
       StubId.STR013,
       "Stub that returns a thread creation success response",
-      "responses/createThreadSuccess2.json",
+      Some("responses/createThreadSuccess2.json"),
       Ok
     )
 
@@ -88,7 +88,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
     extends Stub(
       StubId.STR014,
       "Stub that returns a thread creation success response",
-      "responses/createInvalidThread1.json",
+      Some("responses/createInvalidThread1.json"),
       Ok
     )
 
@@ -96,7 +96,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
     extends Stub(
       StubId.STR015,
       "Stub that returns a thread creation success response",
-      "responses/createInvalidThread2.json",
+      Some("responses/createInvalidThread2.json"),
       Ok
     )
 
@@ -104,7 +104,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
     extends Stub(
       StubId.STR016,
       "Stub that returns a thread creation success response",
-      "responses/createInvalidThread2.json",
+      Some("responses/createInvalidThread2.json"),
       NoContent
     )*/
 
@@ -112,7 +112,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
     extends Stub(
       StubId.MLL012,
       "Stub that returns a failure for creating a thread",
-      "responses/internalServerError.json",
+      Some("responses/internalServerError.json"),
       InternalServerError
     )
 
@@ -120,7 +120,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
     extends Stub(
       StubId.MLL013,
       "Stub that returns a failure for creating a thread",
-      "responses/serviceUnavailableError.json",
+      Some("responses/serviceUnavailableError.json"),
       ServiceUnavailable
     )
 
@@ -128,7 +128,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
     extends Stub(
       StubId.MLL014,
       "Stub that returns a failure for creating a thread",
-      "responses/serviceUnavailableError.json",
+      Some("responses/serviceUnavailableError.json"),
       BadGateway
     )
 
@@ -136,7 +136,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
     extends Stub(
       StubId.MLL015,
       "Stub that returns a failure for creating a thread",
-      "responses/serviceUnavailableError.json",
+      Some("responses/serviceUnavailableError.json"),
       GatewayTimeout
     )
 
@@ -144,41 +144,41 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
     extends Stub(
       StubId.DEF12345123412,
       "Stub that returns a thread update success response",
-      "responses/updateThreadSuccess.json",
+      Some("responses/updateThreadSuccess.json"),
       Ok
     )
   case GetThreadSuccess
-    extends Stub(StubId.ABC12345123412, "Stub that returns thread details", "responses/getThreadSuccess.json", Ok)
+    extends Stub(StubId.ABC12345123412, "Stub that returns thread details", Some("responses/getThreadSuccess.json"), Ok)
   case GetThreadServerError
     extends Stub(
       StubId.ERROR0000500,
       "Stub that returns an internal server error",
-      "responses/internalServerError.json",
+      Some("responses/internalServerError.json"),
       InternalServerError
     )
   case GetThreadSummarySuccess
     extends Stub(
       StubId.THREADSTUB0001,
       "Stub that returns thread summary",
-      "responses/getThreadSummarySuccess.json",
+      Some("responses/getThreadSummarySuccess.json"),
       Ok
     )
   case StaffUpdateSuccess
-    extends Stub(StubId.DEF456, "Stub that returns staff update success", "responses/staffUpdateSuccess.json", Ok)
+    extends Stub(StubId.DEF456, "Stub that returns staff update success", Some("responses/staffUpdateSuccess.json"), Ok)
   case StaffInsertSuccess
-    extends Stub(StubId.GHI789, "Stub that returns staff insert success", "responses/staffInsertSuccess.json", Ok)
+    extends Stub(StubId.GHI789, "Stub that returns staff insert success", Some("responses/staffInsertSuccess.json"), Ok)
   case FileSaveSuccess
     extends Stub(
       StubId.GHI12345123412,
       "Stub that returns file insert success response",
-      "responses/saveFileSuccess.json",
+      Some("responses/saveFileSuccess.json"),
       Created
     )
   case GetThreadSummaryEmpty
     extends Stub(
       StubId.THREADSTUB0002,
       "Stub that returns an empty thread summary list",
-      "responses/getThreadSummaryEmpty.json",
+      Some("responses/getThreadSummaryEmpty.json"),
       Ok
     )
 
