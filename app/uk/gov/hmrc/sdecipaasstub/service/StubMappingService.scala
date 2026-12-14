@@ -20,7 +20,7 @@ import jakarta.inject.Inject
 import play.api.Logging
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.Result
-import play.api.mvc.Results.{InternalServerError, NotFound}
+import play.api.mvc.Results.{InternalServerError, NoContent, NotFound}
 import uk.gov.hmrc.sdecipaasstub.mappings.{Stub, StubId}
 
 import java.io.FileNotFoundException
@@ -36,10 +36,12 @@ class StubMappingService @Inject() extends StubMappingServiceAlgebra with Loggin
   def mapIdentifierToResponse(id: String): Result = {
     val maybeStub = Try(Stub.values.find(stub => stub.id == StubId.valueOf(id))).toOption.flatten
     maybeStub match {
+      case Some(stub) if stub.resultStatus == NoContent =>
+        NoContent
       case Some(stub) =>
         Try(readJsonFile(stub.responsePath)) match {
           case Failure(_: FileNotFoundException) => NotFound(Json.toJson("message" -> s"file not found for stubId $id"))
-          case Failure(e)                        =>
+          case Failure(e) =>
             logger.error("failed to read stub", e)
             InternalServerError(
               Json.toJson("message" -> s"an error occurred while attempting to read stub file; stubId $id")
@@ -53,7 +55,7 @@ class StubMappingService @Inject() extends StubMappingServiceAlgebra with Loggin
 
   private def readJsonFile(filePath: String): JsValue = {
     val bufferedSource = Source.fromResource(filePath)
-    val jsonString     = bufferedSource.getLines().mkString("\n")
+    val jsonString = bufferedSource.getLines().mkString("\n")
     Json.parse(jsonString)
   }
 }
