@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.sdecipaasstub.mappings
 
-import play.api.mvc.Results.{Created, InternalServerError, Ok, Status}
+import play.api.mvc.Results.*
 import uk.gov.hmrc.sdecipaasstub.mappings.Identifier.*
 
 enum StubId(val `type`: Identifier) {
@@ -29,8 +29,18 @@ enum StubId(val `type`: Identifier) {
   case THREADSTUB0001 extends StubId(`type` = Pid)
   case DEF456 extends StubId(`type` = Pid)
   case GHI789 extends StubId(`type` = Pid)
-  case JKL012 extends StubId(`type` = Pid)
+
+  // Create Thread Reference Number : SDEC-1493
+  case STR012 extends StubId(`type` = Pid)
+  case STR013 extends StubId(`type` = Pid)
+  case STR014 extends StubId(`type` = Pid)
+  case STR015 extends StubId(`type` = Pid)
+  case STR016 extends StubId(`type` = Pid)
   case MLL012 extends StubId(`type` = Pid)
+  case MLL013 extends StubId(`type` = Pid)
+  case MLL014 extends StubId(`type` = Pid)
+  case MLL015 extends StubId(`type` = Pid)
+
   case Test extends StubId(`type` = TestOnly)
   case MissingFileTestOnly extends StubId(`type` = TestOnly)
   case MissingJsonTestOnly extends StubId(`type` = TestOnly)
@@ -58,21 +68,76 @@ enum Stub(val id: StubId, val description: String, val responsePath: String, val
         Ok
       )
 
-  case CreateThreadSuccess
+  case CreateThreadSuccess1
       extends Stub(
-        StubId.JKL012,
+        StubId.STR012,
         "Stub that returns a thread creation success response",
-        "responses/createThreadSuccess.json",
+        "responses/createThreadSuccess1.json",
         Ok
       )
 
-  case CreateThreadFailure
-    extends Stub(
-      StubId.MLL012,
-      "Stub that returns a failure for creating a thread",
-      "responses/internalServerError.json",
-      InternalServerError
-    )
+  case CreateThreadSuccess2
+      extends Stub(
+        StubId.STR013,
+        "Stub that returns a thread creation success response",
+        "responses/createThreadSuccess2.json",
+        Ok
+      )
+
+  case CreateInvalidThread1
+      extends Stub(
+        StubId.STR014,
+        "Stub that returns a thread creation success response",
+        "responses/createInvalidThread1.json",
+        Ok
+      )
+
+  case CreateInvalidThread2
+      extends Stub(
+        StubId.STR015,
+        "Stub that returns a thread creation success response",
+        "responses/createInvalidThread2.json",
+        Ok
+      )
+
+  /* case CreateThreadMissing
+     extends Stub(
+       StubId.STR016,
+       "Stub that returns a thread creation success response",
+       Ok
+     )*/
+
+  case CreateThreadFailure500
+      extends Stub(
+        StubId.MLL012,
+        "Stub that returns a failure for creating a thread",
+        "responses/internalServerError.json",
+        InternalServerError
+      )
+
+  case CreateThreadFailure503
+      extends Stub(
+        StubId.MLL013,
+        "Stub that returns a failure for creating a thread",
+        "responses/serviceUnavailableError.json",
+        ServiceUnavailable
+      )
+
+  case CreateThreadFailure502
+      extends Stub(
+        StubId.MLL014,
+        "Stub that returns a failure for creating a thread",
+        "responses/serviceUnavailableError.json",
+        BadGateway
+      )
+
+  case CreateThreadFailure504
+      extends Stub(
+        StubId.MLL015,
+        "Stub that returns a failure for creating a thread",
+        "responses/serviceUnavailableError.json",
+        GatewayTimeout
+      )
 
   case UpdateThreadSuccess
       extends Stub(
