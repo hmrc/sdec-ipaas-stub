@@ -39,18 +39,26 @@ class StubMappingService @Inject() extends StubMappingServiceAlgebra with Loggin
       case Some(stub) if stub.resultStatus == NoContent =>
         NoContent
       case Some(stub) =>
-        Try(readJsonFile(stub.responsePath)) match {
-          case Failure(_: FileNotFoundException) => NotFound(Json.toJson("message" -> s"file not found for stubId $id"))
-          case Failure(e) =>
-            logger.error("failed to read stub", e)
+        stub.responsePath match {
+          case Some(path) =>
+            Try(readJsonFile(path)) match {
+              case Failure(_: FileNotFoundException) => NotFound(Json.toJson("message" -> s"file not found for stubId $id"))
+              case Failure(e) =>
+                logger.error("failed to read stub", e)
+                InternalServerError(
+                  Json.toJson("message" -> s"an error occurred while attempting to read stub file; stubId $id")
+                )
+              case Success(jsonResponse) => stub.resultStatus(jsonResponse)
+            }
+          case None =>
             InternalServerError(
-              Json.toJson("message" -> s"an error occurred while attempting to read stub file; stubId $id")
+              Json.toJson("message" -> s"stub file path not provided; stubId $id")
             )
-          case Success(jsonResponse) => stub.resultStatus(jsonResponse)
         }
-
       case None => NotFound(Json.toJson("message" -> "stub not found"))
+
     }
+
   }
 
   private def readJsonFile(filePath: String): JsValue = {
