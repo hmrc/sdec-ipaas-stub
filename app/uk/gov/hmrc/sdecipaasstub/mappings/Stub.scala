@@ -163,7 +163,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: Option[Stri
       StubId.VEF12345123412,
       "Stub that returns a 500 for update thread request",
       Some("responses/updateThreadReturns500.json"),
-      BadRequest
+      InternalServerError
     )
 
   case GetThreadSuccess
