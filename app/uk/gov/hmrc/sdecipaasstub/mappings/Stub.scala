@@ -23,6 +23,7 @@ enum StubId(val `type`: Identifier) {
 
   case ABC12345123412 extends StubId(`type` = ThreadReference)
   case DEF12345123412 extends StubId(`type` = ThreadReference)
+  case KEF12345123412 extends StubId(`type` = ThreadReference)
   case GHI12345123412 extends StubId(`type` = ThreadReference)
   case ERROR0000500 extends StubId(`type` = ThreadReference)
   case WM111111D extends StubId(`type` = Nino)
@@ -128,7 +129,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: Option[Stri
     extends Stub(
       StubId.MLL014,
       "Stub that returns a failure for creating a thread",
-      Some("responses/serviceUnavailableError.json"),
+      Some("responses/updateThreadReturns400.json"),
       BadGateway
     )
 
@@ -147,6 +148,23 @@ enum Stub(val id: StubId, val description: String, val responsePath: Option[Stri
       Some("responses/updateThreadSuccess.json"),
       Ok
     )
+
+  case UpdateThread400
+    extends Stub(
+      StubId.KEF12345123412,
+      "Stub that returns a 400 for update thread request",
+      Some("responses/updateThreadReturns400.json"),
+      BadRequest
+    )
+
+  case UpdateThread500
+    extends Stub(
+      StubId.KEF12345123412,
+      "Stub that returns a 500 for update thread request",
+      Some("responses/updateThreadReturns500.json"),
+      BadRequest
+    )
+
   case GetThreadSuccess
     extends Stub(StubId.ABC12345123412, "Stub that returns thread details", Some("responses/getThreadSuccess.json"), Ok)
   case GetThreadServerError
