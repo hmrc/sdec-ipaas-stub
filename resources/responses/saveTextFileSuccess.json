@@ -1,0 +1,9 @@
+{
+  "filename" : "file.txt",
+  "s3Bucket" : "my-bucket",
+  "filesize" : 1234456,
+  "filetype" : "txt",
+  "objectKey" : "path/to/file.text",
+  "etag" : "4f8894d7eae7cc9c686872c5da5b3e98"
+}
+

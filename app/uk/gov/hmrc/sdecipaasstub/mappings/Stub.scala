@@ -23,7 +23,9 @@ enum StubId(val `type`: Identifier) {
 
   case ABC12345123412 extends StubId(`type` = ThreadReference)
   case DEF12345123412 extends StubId(`type` = ThreadReference)
-  case GHI12345123412 extends StubId(`type` = ThreadReference)
+  case KL897865432211 extends StubId(`type` = ThreadReference)
+  case TR988788688588 extends StubId(`type` = ThreadReference)
+
   case ERROR0000500 extends StubId(`type` = ThreadReference)
   case WM111111D extends StubId(`type` = Nino)
   case THREADSTUB0001 extends StubId(`type` = Pid)
@@ -182,11 +184,18 @@ enum Stub(val id: StubId, val description: String, val responsePath: Option[Stri
         Some("responses/staffInsertSuccess.json"),
         Ok
       )
-  case FileSaveSuccess
+  case TextFileSaveSuccess
       extends Stub(
-        StubId.GHI12345123412,
+        StubId.KL897865432211,
         "Stub that returns file insert success response",
-        Some("responses/saveFileSuccess.json"),
+        Some("responses/saveTextFileSuccess.json"),
+        Created
+      )
+  case PdfFileSaveSuccess
+      extends Stub(
+        StubId.TR988788688588,
+        "Stub that returns file insert success response",
+        Some("responses/savePdfFileSuccess.json"),
         Created
       )
   case GetThreadSummaryEmpty
