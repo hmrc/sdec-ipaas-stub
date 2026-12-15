@@ -153,21 +153,21 @@ enum Stub(val id: StubId, val description: String, val responsePath: Option[Stri
       )
 
   case UpdateThread400
-    extends Stub(
-      StubId.KEF12345123412,
-      "Stub that returns a 400 for update thread request",
-      Some("responses/updateThreadReturns400.json"),
-      BadRequest
-    )
+      extends Stub(
+        StubId.KEF12345123412,
+        "Stub that returns a 400 for update thread request",
+        Some("responses/updateThreadReturns400.json"),
+        BadRequest
+      )
 
   case UpdateThread500
-    extends Stub(
-      StubId.VEF12345123412,
-      "Stub that returns a 500 for update thread request",
-      Some("responses/updateThreadReturns500.json"),
-      InternalServerError
-    )
-  
+      extends Stub(
+        StubId.VEF12345123412,
+        "Stub that returns a 500 for update thread request",
+        Some("responses/updateThreadReturns500.json"),
+        InternalServerError
+      )
+
   case GetThreadSuccess
       extends Stub(
         StubId.ABC12345123412,
