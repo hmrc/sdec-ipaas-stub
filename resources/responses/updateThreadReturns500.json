@@ -1,4 +1,4 @@
 {
-  "code": "SERVICE",
-  "message": "Bad Gateway"
+  "code": "500",
+  "message": "Internal Server Error"
 }
