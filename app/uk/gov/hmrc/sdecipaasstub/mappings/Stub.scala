@@ -50,136 +50,151 @@ enum StubId(val `type`: Identifier) {
 enum Stub(val id: StubId, val description: String, val responsePath: Option[String], val resultStatus: Status) {
 
   case MissingJsonTestOnlyStub
-    extends Stub(
-      StubId.MissingJsonTestOnly,
-      "Stub to be used in StubMappingServiceSpec only",
-      Some("responses/testOnlyInvalidContent.json"),
-      Ok
-    )
+      extends Stub(
+        StubId.MissingJsonTestOnly,
+        "Stub to be used in StubMappingServiceSpec only",
+        Some("responses/testOnlyInvalidContent.json"),
+        Ok
+      )
 
   case TestOnlyStub
-    extends Stub(StubId.Test, "Stub to be used in StubMappingServiceSpec only", Some("responses/testOnly.json"), Ok)
+      extends Stub(StubId.Test, "Stub to be used in StubMappingServiceSpec only", Some("responses/testOnly.json"), Ok)
 
   case MissingFileTestOnlyStub
-    extends Stub(
-      StubId.MissingFileTestOnly,
-      "Stub to be used in StubMappingServiceSpec only",
-      Some("responses/missing.json"),
-      Ok
-    )
+      extends Stub(
+        StubId.MissingFileTestOnly,
+        "Stub to be used in StubMappingServiceSpec only",
+        Some("responses/missing.json"),
+        Ok
+      )
 
   case CreateThreadSuccess1
-    extends Stub(
-      StubId.STR012,
-      "Stub that returns a thread creation success response",
-      Some("responses/createThreadSuccess1.json"),
-      Ok
-    )
+      extends Stub(
+        StubId.STR012,
+        "Stub that returns a thread creation success response",
+        Some("responses/createThreadSuccess1.json"),
+        Ok
+      )
 
   case CreateThreadSuccess2
-    extends Stub(
-      StubId.STR013,
-      "Stub that returns a thread creation success response",
-      Some("responses/createThreadSuccess2.json"),
-      Ok
-    )
+      extends Stub(
+        StubId.STR013,
+        "Stub that returns a thread creation success response",
+        Some("responses/createThreadSuccess2.json"),
+        Ok
+      )
 
   case CreateInvalidThread1
-    extends Stub(
-      StubId.STR014,
-      "Stub that returns a thread creation success response",
-      Some("responses/createInvalidThread1.json"),
-      Ok
-    )
+      extends Stub(
+        StubId.STR014,
+        "Stub that returns a thread creation success response",
+        Some("responses/createInvalidThread1.json"),
+        Ok
+      )
 
   case CreateInvalidThread2
-    extends Stub(
-      StubId.STR015,
-      "Stub that returns a thread creation success response",
-      Some("responses/createInvalidThread2.json"),
-      Ok
-    )
+      extends Stub(
+        StubId.STR015,
+        "Stub that returns a thread creation success response",
+        Some("responses/createInvalidThread2.json"),
+        Ok
+      )
 
-/*  case CreateInvalidResponseErrorCode
-    extends Stub(
-      StubId.STR016,
-      "Stub that returns a thread creation success response",
-      Some("responses/createInvalidThread2.json"),
-      NoContent
-    )*/
+  case CreateThreadIncorrectResponseCode
+      extends Stub(
+        StubId.STR016,
+        "Stub that returns a thread creation success response",
+        None,
+        new Status(204)
+      )
 
   case CreateThreadFailure500
-    extends Stub(
-      StubId.MLL012,
-      "Stub that returns a failure for creating a thread",
-      Some("responses/internalServerError.json"),
-      InternalServerError
-    )
+      extends Stub(
+        StubId.MLL012,
+        "Stub that returns a failure for creating a thread",
+        Some("responses/internalServerError.json"),
+        InternalServerError
+      )
 
   case CreateThreadFailure503
-    extends Stub(
-      StubId.MLL013,
-      "Stub that returns a failure for creating a thread",
-      Some("responses/serviceUnavailableError.json"),
-      ServiceUnavailable
-    )
+      extends Stub(
+        StubId.MLL013,
+        "Stub that returns a failure for creating a thread",
+        Some("responses/serviceUnavailableError.json"),
+        ServiceUnavailable
+      )
 
   case CreateThreadFailure502
-    extends Stub(
-      StubId.MLL014,
-      "Stub that returns a failure for creating a thread",
-      Some("responses/serviceUnavailableError.json"),
-      BadGateway
-    )
+      extends Stub(
+        StubId.MLL014,
+        "Stub that returns a failure for creating a thread",
+        Some("responses/serviceUnavailableError.json"),
+        BadGateway
+      )
 
   case CreateThreadFailure504
-    extends Stub(
-      StubId.MLL015,
-      "Stub that returns a failure for creating a thread",
-      Some("responses/serviceUnavailableError.json"),
-      GatewayTimeout
-    )
+      extends Stub(
+        StubId.MLL015,
+        "Stub that returns a failure for creating a thread",
+        Some("responses/serviceUnavailableError.json"),
+        GatewayTimeout
+      )
 
   case UpdateThreadSuccess
-    extends Stub(
-      StubId.DEF12345123412,
-      "Stub that returns a thread update success response",
-      Some("responses/updateThreadSuccess.json"),
-      Ok
-    )
+      extends Stub(
+        StubId.DEF12345123412,
+        "Stub that returns a thread update success response",
+        Some("responses/updateThreadSuccess.json"),
+        Ok
+      )
   case GetThreadSuccess
-    extends Stub(StubId.ABC12345123412, "Stub that returns thread details", Some("responses/getThreadSuccess.json"), Ok)
+      extends Stub(
+        StubId.ABC12345123412,
+        "Stub that returns thread details",
+        Some("responses/getThreadSuccess.json"),
+        Ok
+      )
   case GetThreadServerError
-    extends Stub(
-      StubId.ERROR0000500,
-      "Stub that returns an internal server error",
-      Some("responses/internalServerError.json"),
-      InternalServerError
-    )
+      extends Stub(
+        StubId.ERROR0000500,
+        "Stub that returns an internal server error",
+        Some("responses/internalServerError.json"),
+        InternalServerError
+      )
   case GetThreadSummarySuccess
-    extends Stub(
-      StubId.THREADSTUB0001,
-      "Stub that returns thread summary",
-      Some("responses/getThreadSummarySuccess.json"),
-      Ok
-    )
+      extends Stub(
+        StubId.THREADSTUB0001,
+        "Stub that returns thread summary",
+        Some("responses/getThreadSummarySuccess.json"),
+        Ok
+      )
   case StaffUpdateSuccess
-    extends Stub(StubId.DEF456, "Stub that returns staff update success", Some("responses/staffUpdateSuccess.json"), Ok)
+      extends Stub(
+        StubId.DEF456,
+        "Stub that returns staff update success",
+        Some("responses/staffUpdateSuccess.json"),
+        Ok
+      )
   case StaffInsertSuccess
-    extends Stub(StubId.GHI789, "Stub that returns staff insert success", Some("responses/staffInsertSuccess.json"), Ok)
+      extends Stub(
+        StubId.GHI789,
+        "Stub that returns staff insert success",
+        Some("responses/staffInsertSuccess.json"),
+        Ok
+      )
   case FileSaveSuccess
-    extends Stub(
-      StubId.GHI12345123412,
-      "Stub that returns file insert success response",
-      Some("responses/saveFileSuccess.json"),
-      Created
-    )
+      extends Stub(
+        StubId.GHI12345123412,
+        "Stub that returns file insert success response",
+        Some("responses/saveFileSuccess.json"),
+        Created
+      )
   case GetThreadSummaryEmpty
-    extends Stub(
-      StubId.THREADSTUB0002,
-      "Stub that returns an empty thread summary list",
-      Some("responses/getThreadSummaryEmpty.json"),
-      Ok
-    )
+      extends Stub(
+        StubId.THREADSTUB0002,
+        "Stub that returns an empty thread summary list",
+        Some("responses/getThreadSummaryEmpty.json"),
+        Ok
+      )
 
 }

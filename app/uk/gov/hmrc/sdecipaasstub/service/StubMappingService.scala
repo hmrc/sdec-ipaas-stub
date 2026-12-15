@@ -42,7 +42,8 @@ class StubMappingService @Inject() extends StubMappingServiceAlgebra with Loggin
         stub.responsePath match {
           case Some(path) =>
             Try(readJsonFile(path)) match {
-              case Failure(_: FileNotFoundException) => NotFound(Json.toJson("message" -> s"file not found for stubId $id"))
+              case Failure(_: FileNotFoundException) =>
+                NotFound(Json.toJson("message" -> s"file not found for stubId $id"))
               case Failure(e) =>
                 logger.error("failed to read stub", e)
                 InternalServerError(
@@ -63,7 +64,7 @@ class StubMappingService @Inject() extends StubMappingServiceAlgebra with Loggin
 
   private def readJsonFile(filePath: String): JsValue = {
     val bufferedSource = Source.fromResource(filePath)
-    val jsonString = bufferedSource.getLines().mkString("\n")
+    val jsonString     = bufferedSource.getLines().mkString("\n")
     Json.parse(jsonString)
   }
 }
