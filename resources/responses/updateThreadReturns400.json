@@ -1,4 +1,4 @@
 {
   "code": "400",
-  "message": "Malformed Request"
+  "message": "Invalid request to update thread details provided"
 }

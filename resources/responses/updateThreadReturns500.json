@@ -1,4 +1,4 @@
 {
   "code": "500",
-  "message": "Internal Server Error"
+  "message": "An unexpected error occurred. Please try again later."
 }
