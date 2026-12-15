@@ -24,6 +24,7 @@ enum StubId(val `type`: Identifier) {
   case ABC12345123412 extends StubId(`type` = ThreadReference)
   case DEF12345123412 extends StubId(`type` = ThreadReference)
   case KEF12345123412 extends StubId(`type` = ThreadReference)
+  case VEF12345123412 extends StubId(`type` = ThreadReference)
   case GHI12345123412 extends StubId(`type` = ThreadReference)
   case ERROR0000500 extends StubId(`type` = ThreadReference)
   case WM111111D extends StubId(`type` = Nino)
@@ -159,7 +160,7 @@ enum Stub(val id: StubId, val description: String, val responsePath: Option[Stri
 
   case UpdateThread500
     extends Stub(
-      StubId.KEF12345123412,
+      StubId.VEF12345123412,
       "Stub that returns a 500 for update thread request",
       Some("responses/updateThreadReturns500.json"),
       BadRequest
