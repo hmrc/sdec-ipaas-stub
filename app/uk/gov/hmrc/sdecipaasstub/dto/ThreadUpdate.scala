@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdecipaasstub.dto
 import play.api.libs.json.*
 
 import java.time.LocalDate
+import scala.util.Try
 
 case class RequestedBy(day: Int, month: Int, year: Int) {
   def asLocalDate: LocalDate = LocalDate.of(year, month, day)
@@ -28,17 +29,35 @@ object RequestedBy {
   given format: OFormat[RequestedBy] = Json.format[RequestedBy]
 }
 
+enum ThreadStatus {
+  case RESOLVED
+}
+
+object ThreadStatus {
+  given Format[ThreadStatus] = Format(
+    Reads {
+      case JsString(str) =>
+        Try(ThreadStatus.valueOf(str))
+          .map(JsSuccess(_))
+          .getOrElse(JsError(s"Invalid thread status: $str, can only update thread to status RESOLVED"))
+      case _ => JsError(s"Invalid thread status. Expected status RESOLVED or no status")
+    },
+    Writes(status => JsString(status.toString))
+  )
+}
+
 final case class ThreadUpdate(
-  firstName:      Option[String],
-  surname:        Option[String],
-  email:          Option[String],
-  mobile:         Option[String],
-  nino:           Option[String],
-  caseReference:  Option[String],
-  requestedItems: List[String],
-  message:        String,
-  requestedBy:    RequestedBy
-)
+                               firstName: Option[String],
+                               surname: Option[String],
+                               email: Option[String],
+                               mobile: Option[String],
+                               nino: Option[String],
+                               caseReference: Option[String],
+                               threadStatus: ThreadStatus,
+                               requestedItems: List[String],
+                               message: String,
+                               requestedBy: RequestedBy
+                             )
 
 object ThreadUpdate {
   given format: OFormat[ThreadUpdate] = Json.format[ThreadUpdate]

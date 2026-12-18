@@ -7,6 +7,7 @@
   "caseReference": "CASE-2025-0789",
   "requestedItems": ["Item A", "Item B", "Item C"],
   "message": "Please provide the requested documents.",
+  "status": "ACTIVE",
   "requestedBy": {
     "day": 15,
     "month": 3,
