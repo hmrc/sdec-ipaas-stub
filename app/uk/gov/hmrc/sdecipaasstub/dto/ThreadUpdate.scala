@@ -47,17 +47,17 @@ object ThreadResolved {
 }
 
 final case class ThreadUpdate(
-                               firstName: Option[String],
-                               surname: Option[String],
-                               email: Option[String],
-                               mobile: Option[String],
-                               nino: Option[String],
-                               caseReference: Option[String],
-                               threadStatus: ThreadResolved,
-                               requestedItems: List[String],
-                               message: String,
-                               requestedBy: RequestedBy
-                             )
+  firstName:      Option[String],
+  surname:        Option[String],
+  email:          Option[String],
+  mobile:         Option[String],
+  nino:           Option[String],
+  caseReference:  Option[String],
+  threadStatus:   ThreadResolved,
+  requestedItems: List[String],
+  message:        String,
+  requestedBy:    RequestedBy
+)
 
 object ThreadUpdate {
   given format: OFormat[ThreadUpdate] = Json.format[ThreadUpdate]
