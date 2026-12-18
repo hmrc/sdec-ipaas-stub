@@ -29,15 +29,15 @@ object RequestedBy {
   given format: OFormat[RequestedBy] = Json.format[RequestedBy]
 }
 
-enum ThreadStatus {
+enum ThreadResolved {
   case RESOLVED
 }
 
-object ThreadStatus {
-  given Format[ThreadStatus] = Format(
+object ThreadResolved {
+  given Format[ThreadResolved] = Format(
     Reads {
       case JsString(str) =>
-        Try(ThreadStatus.valueOf(str))
+        Try(ThreadResolved.valueOf(str))
           .map(JsSuccess(_))
           .getOrElse(JsError(s"Invalid thread status: $str, can only update thread to status RESOLVED"))
       case _ => JsError(s"Invalid thread status. Expected status RESOLVED or no status")
@@ -53,7 +53,7 @@ final case class ThreadUpdate(
                                mobile: Option[String],
                                nino: Option[String],
                                caseReference: Option[String],
-                               threadStatus: ThreadStatus,
+                               threadStatus: ThreadResolved,
                                requestedItems: List[String],
                                message: String,
                                requestedBy: RequestedBy
